@@ -154,15 +154,10 @@ npm -v
 
 ## Installation and Run
 
-Create a new Vue + Vite project:
+Clone the repository:
 
 ```bash
-npm create vite@latest mini-ecommerce-vue -- --template vue
-```
-
-Move into the project folder:
-
-```bash
+git clone https://github.com/Kacsantikus/mini-ecommerce-vue.git
 cd mini-ecommerce-vue
 ```
 
@@ -171,8 +166,6 @@ Install dependencies:
 ```bash
 npm install
 ```
-
-Replace the generated `src` folder contents with the files from this project.
 
 Start the development server:
 
