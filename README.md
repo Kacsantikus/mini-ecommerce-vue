@@ -13,6 +13,8 @@ The application allows users to:
 - search products by name
 - sort products by price or rating
 - add products to a cart
+- remove items from the cart
+- clear the cart
 - view cart totals and quantities
 
 No backend, authentication, or persistence is used.
@@ -33,7 +35,10 @@ No backend, authentication, or persistence is used.
   - total item count
   - total price
   - item list with quantities
+- Remove item from cart
+- Clear cart action
 - Empty state when no products match the filters
+- Embedded SVG placeholders for reliable product images
 
 ## Tech Stack
 
@@ -67,9 +72,14 @@ src/
     ProductList.vue
   data/
     products.js
+  utils/
+    formatters.js
   App.vue
   main.js
   style.css
+public/
+  favicon.svg
+  icons.svg
 README.md
 ```
 
@@ -83,7 +93,7 @@ Each product contains the following fields:
 - category (string)
 - inStock (boolean)
 - rating (number from 1 to 5)
-- image (string URL)
+- image (string)
 
 Example:
 
@@ -95,7 +105,7 @@ Example:
   category: "Shoes",
   inStock: true,
   rating: 4,
-  image: "https://via.placeholder.com/300x200?text=Running+Shoes+Pro"
+  image: "data:image/svg+xml,..."
 }
 ```
 
@@ -135,6 +145,11 @@ When the user clicks **Add to Cart**:
 
 - if the product is not already in the cart, it is added with quantity `1`
 - if the product already exists in the cart, its quantity is increased
+
+Users can also:
+
+- remove individual items from the cart
+- clear the entire cart
 
 The cart summary updates automatically through computed properties.
 
